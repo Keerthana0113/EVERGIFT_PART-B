@@ -1,0 +1,3 @@
+import React from 'react';
+import {useEffect,useState} from 'react';
+export default function Countdown({date}){const get=()=>{const diff=Math.max(0,new Date(date)-new Date());return {days:Math.floor(diff/86400000),hours:Math.floor(diff%86400000/3600000),minutes:Math.floor(diff%3600000/60000),seconds:Math.floor(diff%60000/1000)}};const [time,setTime]=useState(get);useEffect(()=>{const id=setInterval(()=>setTime(get()),1000);return()=>clearInterval(id)},[date]);return <div className="countdown">{Object.entries(time).map(([label,value])=><div className="count-cell" key={label}><strong>{String(value).padStart(2,'0')}</strong><span>{label}</span></div>)}</div>}
