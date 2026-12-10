@@ -16,7 +16,7 @@ import contributionRoutes from './routes/contributions.js';
 const app = express();
 
 app.use(cors({
-    origin: process.env.CLIENT_URL || 'http://localhost:5173'
+    origin: process.env.CLIENT_URL || 'https://evergift-part-iolmbmdgu-keerthana0113.vercel.app/couple/login'
 }));
 
 app.use(express.json({ limit: '1mb' }));
